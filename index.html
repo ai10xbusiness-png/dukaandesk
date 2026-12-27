@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DukaanDesk — Billing, Udhaar, Stock & Profit for Shops | AI 10X Business</title>
+<meta name="description" content="DukaanDesk by AI 10X Business: premium shop billing, udhaar ledger with risk colours, stock and expiry alerts, supplier hisaab, staff PIN, HD invoice with your logo, WhatsApp reminders and daily profit. Works offline in your browser, no server cost.">
+<meta property="og:title" content="DukaanDesk — Dukaan ka pura system">
+<meta property="og:description" content="Billing, udhaar, stock, supplier, staff aur profit — ek hi jagah. HD invoice apne logo ke saath, WhatsApp reminder seedha.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b1e3a'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%2322d3ee' font-family='Arial' font-weight='bold'>D</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DukaanDesk","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Shop billing, udhaar ledger, stock, supplier, staff and profit tool with HD invoices and WhatsApp reminders.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Organization","name":"AI 10X Business","founder":{"@type":"Person","name":"Shahnavaz Ansari"}}}
+</script>
+<style>
+:root{--navy:#0b1e3a;--navy2:#12294d;--cyan:#22d3ee;--blue:#2563eb;--mag:#d946ef;--bg:#f4f7fb;--card:#fff;--ink:#13233d;--mut:#64748b;--line:#e2e8f0;--green:#16a34a;--amber:#d97706;--red:#dc2626;--brand:#2563eb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2) 55%,#3b0764);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--blue),var(--mag));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff;overflow:hidden;flex:none}
+.logo img{width:100%;height:100%;object-fit:cover}
+h1{margin:0;font-size:30px;letter-spacing:.2px}h1 span{background:linear-gradient(90deg,var(--cyan),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{opacity:.88;margin:6px 0 0;font-size:15px}.founder{font-size:12.5px;opacity:.75;margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+nav button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);padding:10px 14px;border-radius:999px;font-size:15px;cursor:pointer}
+nav button.on{background:linear-gradient(90deg,var(--cyan),var(--blue));border-color:transparent;font-weight:700}
+main{padding:18px 0 90px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 6px 22px rgba(11,30,58,.06)}
+.kpi b{font-size:26px;display:block}.kpi small{color:var(--mut)}
+h2{margin:4px 0 12px;font-size:22px}h3{margin:0 0 10px}
+label{font-size:13px;color:var(--mut);display:block;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
+.btn{background:linear-gradient(90deg,var(--cyan),var(--blue));color:#fff;border:0;padding:13px 18px;border-radius:13px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:12px}
+.btn2{background:#eef2ff;color:var(--navy);border:1px solid var(--line);padding:11px 14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer}
+.btn3{background:#25d366;color:#fff;border:0;padding:11px 14px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.g{background:#dcfce7;color:#166534}.y{background:#fef3c7;color:#92400e}.r{background:#fee2e2;color:#991b1b}.b{background:#dbeafe;color:#1e40af}
+.item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.mut{color:var(--mut);font-size:14px}.big{font-size:19px;font-weight:800}
+.sec{display:none}.sec.on{display:block}
+.swatches{display:flex;gap:10px;margin-top:8px}.sw{width:40px;height:40px;border-radius:12px;cursor:pointer;border:3px solid transparent}.sw.on{border-color:var(--navy)}
+#invoice{background:#fff;border-radius:16px;padding:22px;border:1px solid var(--line)}
+#invoice .top{border-top:8px solid var(--brand);padding-top:14px}
+.tpl2{font-family:Georgia,serif}.tpl3{background:#0b1e3a!important;color:#fff}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--navy);color:#fff;padding:13px 20px;border-radius:999px;display:none;z-index:9;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:8px 0}
+footer{color:var(--mut);font-size:13.5px;padding:24px 14px 40px;text-align:center}
+@media print{header,nav,.noprint,footer{display:none!important}body{background:#fff}main{padding:0}.sec{display:none!important}#sec-invoice{display:block!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><div class="logo" id="shopLogo">D</div><div>
+<h1>Dukaan<span>Desk</span></h1>
+<p class="sub">Dukaan ka pura system — billing, udhaar, stock, supplier, staff aur profit.</p>
+<p class="founder" id="shopLine">By AI 10X Business · Founder Shahnavaz Ansari</p>
+</div></div>
+<nav id="tabs">
+<button data-s="home" class="on">🏠 Home</button><button data-s="bill">🧾 Bill</button><button data-s="cust">👥 Udhaar</button><button data-s="stock">📦 Stock</button><button data-s="supp">🚚 Supplier</button><button data-s="report">📊 Profit</button><button data-s="studio">🎨 Logo Studio</button><button data-s="help">❓ How to use</button>
+</nav></div></header>
+<main class="wrap">
+
+<section class="sec on" id="sec-home">
+<div class="grid" id="kpis"></div>
+<div class="card" style="margin-top:14px"><h3>⚠️ Dhyaan do — alerts</h3><div id="alerts" class="mut">Koi alert nahi.</div></div>
+<div class="card" style="margin-top:14px"><h3>🚀 Jaldi shuru karo</h3>
+<p class="mut">Pehli baar ho? Demo data bhar kar dekho tool kaise kaam karta hai. Apna asal data baad me daalna.</p>
+<div class="row"><button class="btn2" onclick="loadDemo()">Demo data bharo</button><button class="btn2" onclick="exportData()">⬇ Backup download</button><button class="btn2" onclick="document.getElementById('imp').click()">⬆ Backup wapas lao</button></div>
+<input type="file" id="imp" accept=".json" style="display:none" onchange="importData(this)">
+<p class="mut">Data aapke phone/browser me rehta hai — server kharcha nahi. Backup file kabhi-kabhi download karke rakh lo, phone badle to hisaab wapas aa jayega.</p></div>
+</section>
+
+<section class="sec" id="sec-bill">
+<div class="card"><h2>🧾 Naya bill banao</h2>
+<div class="row"><div><label>Customer naam</label><input id="bCust" placeholder="e.g. Ramesh"></div>
+<div><label>Customer mobile (WhatsApp)</label><input id="bPhone" inputmode="tel" placeholder="9876543210"></div></div>
+<label>🎤 Bolkar bill — mic dabao aur bolo “2 kilo cheeni, 1 packet chai”</label>
+<div class="row"><button class="btn2" onclick="voiceBill()">🎤 Bolkar item add karo</button><input id="voiceText" placeholder="ya yahan likho: 2 cheeni 45"></div>
+<div id="billItems"></div>
+<div class="row"><div><label>Item naam</label><input id="iName" placeholder="Cheeni 1kg"></div>
+<div><label>Qty</label><input id="iQty" type="number" value="1" min="0" step="any"></div>
+<div><label>Rate ₹</label><input id="iRate" type="number" min="0" step="any" placeholder="45"></div></div>
+<button class="btn2" style="margin-top:10px" onclick="addItem()">+ Item add karo</button>
+<div class="row"><div><label>Discount ₹</label><input id="bDisc" type="number" value="0" min="0"></div>
+<div><label>Tax % (GST)</label><input id="bTax" type="number" value="0" min="0"></div>
+<div><label>Abhi kitna mila ₹</label><input id="bPaid" type="number" min="0" placeholder="Pura = khali chhodo"></div></div>
+<p class="big" id="billTotal">Total ₹0</p>
+<button class="btn" onclick="saveBill()">✓ Bill save karo + HD invoice dekho</button>
+</div>
+<div class="card" style="margin-top:14px"><h3>Recent bills</h3><div id="billList" class="mut">Abhi koi bill nahi.</div></div>
+</section>
+
+<section class="sec" id="sec-invoice">
+<div id="invoice"></div>
+<div class="row noprint" style="margin-top:12px">
+<button class="btn2" onclick="window.print()">🖨 Print / PDF</button>
+<button class="btn3" onclick="waInvoice()">WhatsApp par bhejo</button>
+<button class="btn2" onclick="show('bill')">← Naya bill</button></div>
+<label class="noprint">Invoice design</label>
+<select class="noprint" id="tpl" onchange="renderInvoice()"><option value="1">Premium HD — rang wala</option><option value="2">Classic — safed saaf</option><option value="3">Dark Royal</option></select>
+</section>
+
+<section class="sec" id="sec-cust">
+<div class="card"><h2>👥 Udhaar khata</h2><p class="mut">Rang batata hai risk: <span class="pill g">Hara = theek</span> <span class="pill y">Peela = dhyaan</span> <span class="pill r">Laal = purana / zyada udhaar</span></p>
+<div id="custList" class="mut">Abhi koi udhaar nahi. Bill me “abhi kitna mila” kam rakho, baaki udhaar yahan aa jayega.</div></div>
+</section>
+
+<section class="sec" id="sec-stock">
+<div class="card"><h2>📦 Stock</h2>
+<div class="row"><div><label>Product naam</label><input id="pName" placeholder="Cheeni 1kg"></div>
+<div><label>Barcode / code</label><input id="pCode" placeholder="optional"></div></div>
+<div class="row"><div><label>Cost ₹ (khareed)</label><input id="pCost" type="number" min="0"></div>
+<div><label>Sale rate ₹</label><input id="pSale" type="number" min="0"></div>
+<div><label>Stock qty</label><input id="pQty" type="number" min="0" value="0"></div></div>
+<div class="row"><div><label>Expiry date</label><input id="pExp" type="date"></div>
+<div><label>Low stock alert (is se kam)</label><input id="pLow" type="number" value="5" min="0"></div></div>
+<button class="btn" onclick="addProduct()">+ Product add karo</button></div>
+<div class="card" style="margin-top:14px"><h3>Products</h3><input id="pSearch" placeholder="🔎 Product khojo..." oninput="renderStock()"><div id="stockList" style="margin-top:8px"></div></div>
+</section>
+
+<section class="sec" id="sec-supp">
+<div class="card"><h2>🚚 Supplier hisaab</h2>
+<div class="row"><div><label>Supplier naam</label><input id="sName" placeholder="Sharma Traders"></div>
+<div><label>Mobile</label><input id="sPhone" inputmode="tel"></div></div>
+<div class="row"><div><label>Maal kitne ka aaya ₹</label><input id="sAmt" type="number" min="0"></div>
+<div><label>Abhi kitna diya ₹</label><input id="sPaid" type="number" min="0" value="0"></div></div>
+<button class="btn" onclick="addSupplier()">+ Supplier hisaab add karo</button></div>
+<div class="card" style="margin-top:14px"><h3>Supplier ko dena hai</h3><div id="suppList" class="mut">Abhi koi supplier hisaab nahi.</div></div>
+</section>
+
+<section class="sec" id="sec-report">
+<div class="grid" id="reportKpis"></div>
+<div class="card" style="margin-top:14px"><h3>💸 Kharcha add karo</h3>
+<div class="row"><div><label>Kharcha kis par</label><input id="eName" placeholder="Bijli / kiraya / transport"></div>
+<div><label>Kitna ₹</label><input id="eAmt" type="number" min="0"></div></div>
+<button class="btn" onclick="addExpense()">+ Kharcha add karo</button>
+<div id="expList" style="margin-top:10px"></div></div>
+<div class="card" style="margin-top:14px"><h3>👤 Staff PIN</h3>
+<p class="mut">Staff ko tool do to PIN laga do. Bill delete / discount badalna record me rahega (audit).</p>
+<div class="row"><input id="pin" type="password" inputmode="numeric" placeholder="4 digit PIN set karo"><button class="btn2" onclick="setPin()">PIN set karo</button></div>
+<div id="audit" class="mut" style="margin-top:10px"></div></div>
+</section>
+
+<section class="sec" id="sec-studio">
+<div class="card"><h2>🎨 Logo + dukaan studio</h2>
+<label>Dukaan ka naam</label><input id="shopName" placeholder="e.g. Sharma General Store">
+<div class="row"><div><label>Mobile</label><input id="shopPhone" inputmode="tel"></div>
+<div><label>Address</label><input id="shopAddr" placeholder="Bazaar road, sheher"></div></div>
+<label>Logo photo (phone se chuno)</label><input type="file" accept="image/*" onchange="logoUp(this)">
+<label>Invoice ka rang</label><div class="swatches" id="swatches"></div>
+<button class="btn" onclick="saveShop()">✓ Save karo — invoice par dikhega</button>
+<p class="mut">Logo nahi hai? Dukaan ke naam ka pehla akshar rang wale box me apne aap ban jayega — wahi aapka logo hai.</p></div>
+</section>
+
+<section class="sec" id="sec-help">
+<div class="card"><h2>❓ How to use — aaram se</h2>
+<p><b>1.</b> Logo Studio me dukaan ka naam, mobile aur logo lagao.</p>
+<p><b>2.</b> Stock me apne product, cost aur sale rate daalo.</p>
+<p><b>3.</b> Bill banao — item add karo ya mic se bolkar. Paisa kam mila to baaki udhaar khate me apne aap.</p>
+<p><b>4.</b> HD invoice print/PDF karo ya WhatsApp par seedha customer ko bhejo.</p>
+<p><b>5.</b> Udhaar page par rang dekho — laal wale ko pehle WhatsApp reminder bhejo.</p>
+<p><b>6.</b> Supplier ka hisaab alag rakho, roz ka profit Profit page par dekho.</p>
+<p><b>7.</b> Hafte me ek baar Home se backup download karke rakh lo.</p></div>
+<details><summary><b>Internet chahiye kya?</b></summary><p>Nahi. Ek baar khulne ke baad hisaab phone me chalta hai. WhatsApp bhejne ke liye internet lagega.</p></details>
+<details><summary><b>Mera data kahan rehta hai?</b></summary><p>Aapke apne phone/browser me. Koi server nahi, isliye kharcha bhi nahi. Backup file download karke surakshit rakho.</p></details>
+<details><summary><b>Udhaar ka rang kaise banta hai?</b></summary><p>Kitna paisa baaki hai aur kitne din purana hai — dono dekh kar hara, peela ya laal rang aata hai.</p></details>
+<details><summary><b>Staff chori kaise pakdegi?</b></summary><p>PIN lagao, aur bill delete ya bada discount audit record me dikhega — kisne kab kiya.</p></details>
+</section>
+</main>
+<footer>DukaanDesk by <b>AI 10X Business</b> · Founder Shahnavaz Ansari<br>Apni dukaan ke liye aisa hi custom tool chahiye? WhatsApp par baat karo.</footer>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN');
+let DB=JSON.parse(localStorage.getItem('dukaandesk')||'null')||{shop:{name:'',phone:'',addr:'',logo:'',color:'#2563eb'},bills:[],products:[],suppliers:[],expenses:[],audit:[],pin:'',seq:1001};
+let cart=[],lastBill=null;
+function save(){localStorage.setItem('dukaandesk',JSON.stringify(DB));renderAll()}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function audit(m){DB.audit.unshift({t:new Date().toLocaleString('en-IN'),m});DB.audit=DB.audit.slice(0,30)}
+function show(s){document.querySelectorAll('.sec').forEach(e=>e.classList.remove('on'));$('sec-'+s).classList.add('on');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));window.scrollTo(0,0)}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.s));
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function billCalc(){const sub=cart.reduce((a,i)=>a+i.qty*i.rate,0);const disc=Math.min(+$('bDisc').value||0,sub);const tax=(sub-disc)*(+$('bTax').value||0)/100;return{sub,disc,tax,total:sub-disc+tax}}
+function renderCart(){$('billItems').innerHTML=cart.length?'<table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th><th></th></tr>'+cart.map((i,x)=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${money(i.rate)}</td><td>${money(i.qty*i.rate)}</td><td><button class="btn2" onclick="cart.splice(${x},1);renderCart()">✕</button></td></tr>`).join('')+'</table>':'<p class="mut">Item add karo — neeche se ya bolkar.</p>';const c=billCalc();$('billTotal').textContent='Total '+money(c.total)+(c.tax?' (tax '+money(c.tax)+')':'')}
+['bDisc','bTax'].forEach(id=>$(id).addEventListener('input',renderCart));
+function addItem(name,qty,rate){name=(name||$('iName').value).trim();qty=+(qty??$('iQty').value)||0;rate=+(rate??$('iRate').value)||0;
+ if(!name||qty<=0){toast('Item naam aur qty daalo');return}
+ const p=DB.products.find(p=>p.name.toLowerCase()===name.toLowerCase());
+ if(!rate&&p)rate=p.sale;
+ cart.push({name,qty,rate,cost:p?p.cost:0});$('iName').value='';$('iRate').value='';renderCart()}
+function parseVoice(txt){txt=txt.toLowerCase().replace(/kilo|kg|packet|piece|pcs/g,' ').trim();
+ const m=txt.match(/(\d+(?:\.\d+)?)\s+(.+?)(?:\s+(\d+(?:\.\d+)?))?$/);
+ if(m){addItem(m[2].trim(),+m[1],m[3]?+m[3]:0)}else if(txt){addItem(txt,1,0)}}
+$('voiceText').addEventListener('change',e=>{e.target.value.split(',').forEach(parseVoice);e.target.value=''});
+function voiceBill(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast('Is phone me mic wala bill nahi chalega — likh kar add karo');$('voiceText').focus();return}
+ const r=new SR();r.lang='hi-IN';r.onresult=e=>{const t=e.results[0][0].transcript;toast('Suna: '+t);t.split(/,| aur /).forEach(parseVoice)};
+ r.onerror=()=>toast('Mic nahi chala — likh kar add karo');r.start();toast('🎤 Bolo...')}
+function saveBill(){if(!cart.length){toast('Pehle item add karo');return}
+ const c=billCalc();let paid=$('bPaid').value===''?c.total:Math.min(+$('bPaid').value||0,c.total);
+ const bill={no:'DD-'+(DB.seq++),date:new Date().toISOString(),cust:$('bCust').value.trim()||'Customer',phone:$('bPhone').value.trim(),items:cart.slice(),...c,paid,due:c.total-paid};
+ DB.bills.unshift(bill);
+ cart.forEach(i=>{const p=DB.products.find(p=>p.name.toLowerCase()===i.name.toLowerCase());if(p)p.qty=Math.max(0,p.qty-i.qty)});
+ if(c.disc>c.sub*0.2&&c.disc>0)audit('Bada discount '+money(c.disc)+' bill '+bill.no);
+ lastBill=bill;cart=[];$('bPaid').value='';renderCart();save();renderInvoice();show('invoice');toast('Bill ban gaya ✓')}
+function renderInvoice(){const b=lastBill||DB.bills[0];if(!b)return;lastBill=b;
+ const inv=$('invoice');inv.className='tpl'+$('tpl').value;
+ inv.innerHTML=`<div class="top"><div class="brand"><div class="logo">${DB.shop.logo?`<img src="${DB.shop.logo}">`:esc((DB.shop.name||'D')[0].toUpperCase())}</div>
+ <div><div class="big">${esc(DB.shop.name||'Meri Dukaan')}</div><div class="mut">${esc(DB.shop.addr)} ${esc(DB.shop.phone)}</div></div></div>
+ <p><b>Invoice ${b.no}</b> · ${new Date(b.date).toLocaleDateString('en-IN')}<br>Customer: <b>${esc(b.cust)}</b> ${esc(b.phone)}</p>
+ <table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>
+ ${b.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${money(i.rate)}</td><td>${money(i.qty*i.rate)}</td></tr>`).join('')}</table>
+ <p style="text-align:right">Subtotal ${money(b.sub)}${b.disc?'<br>Discount -'+money(b.disc):''}${b.tax?'<br>Tax '+money(b.tax):''}<br><span class="big">Total ${money(b.total)}</span><br>Mila ${money(b.paid)} · <b>Baaki ${money(b.due)}</b></p>
+ <p class="mut">Dhanyavaad! Phir aaiyega 🙏<br><small>Invoice by DukaanDesk · AI 10X Business</small></p></div>`}
+function waInvoice(){const b=lastBill;if(!b)return;const msg=`Namaste ${b.cust} ji, ${DB.shop.name||'hamari dukaan'} se aapka bill ${b.no}: Total ${money(b.total)}, mila ${money(b.paid)}, baaki ${money(b.due)}. Dhanyavaad!`;
+ openWA(b.phone,msg)}
+function openWA(phone,msg){const p=String(phone||'').replace(/\D/g,'');const num=p.length===10?'91'+p:p;
+ window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank')}
+function customers(){const map={};DB.bills.forEach(b=>{if(b.due>0){const k=b.cust.toLowerCase();map[k]=map[k]||{name:b.cust,phone:b.phone,due:0,oldest:b.date};map[k].due+=b.due;if(b.date<map[k].oldest)map[k].oldest=b.date;if(b.phone)map[k].phone=b.phone}});
+ return Object.values(map).sort((a,b)=>b.due-a.due)}
+function risk(c){const days=(Date.now()-new Date(c.oldest))/864e5;if(days>30||c.due>10000)return['r','🔴 Laal — pehle maango'];if(days>7||c.due>3000)return['y','🟡 Peela — dhyaan do'];return['g','🟢 Hara — theek hai']}
+function renderCust(){const cs=customers();$('custList').innerHTML=cs.length?cs.map(c=>{const r=risk(c);return `<div class="item"><div><b>${esc(c.name)}</b> <span class="pill ${r[0]}">${r[1]}</span><br><span class="mut">${esc(c.phone)} · sabse purana ${new Date(c.oldest).toLocaleDateString('en-IN')}</span></div>
+ <div style="text-align:right"><div class="big">${money(c.due)}</div>
+ <button class="btn3" onclick="openWA('${esc(c.phone)}','Namaste ${esc(c.name)} ji, aapka udhaar ${money(c.due)} baaki hai. Kripya jald de dijiye. Dhanyavaad — ${esc(DB.shop.name||'Dukaan')}')">WhatsApp reminder</button>
+ <button class="btn2" onclick="payCust('${esc(c.name)}')">Paisa mila</button></div></div>`}).join(''):'Abhi koi udhaar nahi.'}
+function payCust(name){const amt=+prompt(name+' se kitna paisa mila? ₹');if(!amt||amt<=0)return;let left=amt;
+ DB.bills.filter(b=>b.cust===name&&b.due>0).reverse().forEach(b=>{const pay=Math.min(left,b.due);b.paid+=pay;b.due-=pay;left-=pay});
+ audit(name+' se '+money(amt)+' mila');save();toast('Hisaab update ho gaya ✓')}
+function addProduct(){const name=$('pName').value.trim();if(!name){toast('Product naam daalo');return}
+ DB.products.push({name,code:$('pCode').value.trim(),cost:+$('pCost').value||0,sale:+$('pSale').value||0,qty:+$('pQty').value||0,exp:$('pExp').value,low:+$('pLow').value||5});
+ ['pName','pCode','pCost','pSale'].forEach(id=>$(id).value='');save();toast('Product add ho gaya ✓')}
+function renderStock(){const q=($('pSearch').value||'').toLowerCase();
+ $('stockList').innerHTML=DB.products.filter(p=>p.name.toLowerCase().includes(q)).map((p,x)=>{const days=p.exp?(new Date(p.exp)-Date.now())/864e5:999;
+ return `<div class="item"><div><b>${esc(p.name)}</b> ${p.qty<=p.low?'<span class="pill r">Stock kam</span>':''} ${days<0?'<span class="pill r">Expiry khatm</span>':days<30?'<span class="pill y">Expiry '+Math.ceil(days)+' din</span>':''}<br>
+ <span class="mut">Cost ${money(p.cost)} · Sale ${money(p.sale)} · Margin ${money(p.sale-p.cost)}</span></div>
+ <div class="big">${p.qty}</div></div>`}).join('')||'<p class="mut">Abhi koi product nahi.</p>'}
+function addSupplier(){const name=$('sName').value.trim();if(!name){toast('Supplier naam daalo');return}
+ DB.suppliers.push({name,phone:$('sPhone').value.trim(),amt:+$('sAmt').value||0,paid:+$('sPaid').value||0,date:new Date().toISOString()});
+ ['sName','sPhone','sAmt'].forEach(id=>$(id).value='');save();toast('Supplier hisaab add ho gaya ✓')}
+function renderSupp(){$('suppList').innerHTML=DB.suppliers.length?DB.suppliers.map((s,x)=>`<div class="item"><div><b>${esc(s.name)}</b><br><span class="mut">Maal ${money(s.amt)} · diya ${money(s.paid)}</span></div>
+ <div style="text-align:right"><div class="big">${money(s.amt-s.paid)}</div><button class="btn2" onclick="paySupp(${x})">Paisa diya</button></div></div>`).join(''):'Abhi koi supplier hisaab nahi.'}
+function paySupp(x){const amt=+prompt(DB.suppliers[x].name+' ko kitna diya? ₹');if(!amt||amt<=0)return;DB.suppliers[x].paid+=amt;save()}
+function addExpense(){const name=$('eName').value.trim(),amt=+$('eAmt').value||0;if(!name||!amt){toast('Kharcha aur rakam daalo');return}
+ DB.expenses.unshift({name,amt,date:new Date().toISOString()});$('eName').value='';$('eAmt').value='';save()}
+function setPin(){const p=$('pin').value.trim();if(p.length<4){toast('4 digit PIN daalo');return}DB.pin=p;save();toast('Staff PIN lag gaya ✓')}
+function totals(){const today=new Date().toDateString();
+ const sales=DB.bills.reduce((a,b)=>a+b.total,0),todaySales=DB.bills.filter(b=>new Date(b.date).toDateString()===today).reduce((a,b)=>a+b.total,0);
+ const udhaar=DB.bills.reduce((a,b)=>a+b.due,0);
+ const cost=DB.bills.reduce((a,b)=>a+b.items.reduce((x,i)=>x+(i.cost||0)*i.qty,0),0);
+ const exp=DB.expenses.reduce((a,e)=>a+e.amt,0);
+ const suppDue=DB.suppliers.reduce((a,s)=>a+(s.amt-s.paid),0);
+ return{sales,todaySales,udhaar,profit:sales-cost-exp,exp,suppDue,stockVal:DB.products.reduce((a,p)=>a+p.cost*p.qty,0)}}
+function renderAll(){const t=totals();
+ document.documentElement.style.setProperty('--brand',DB.shop.color||'#2563eb');
+ $('shopLogo').innerHTML=DB.shop.logo?`<img src="${DB.shop.logo}">`:esc((DB.shop.name||'D')[0].toUpperCase());
+ $('shopLine').textContent=(DB.shop.name?DB.shop.name+' · ':'')+'By AI 10X Business · Founder Shahnavaz Ansari';
+ $('kpis').innerHTML=[['Aaj ki bikri',money(t.todaySales)],['Udhaar bahar hai',money(t.udhaar)],['Supplier ko dena',money(t.suppDue)],['Stock me paisa',money(t.stockVal)]].map(k=>`<div class="card kpi"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('');
+ const alerts=[];
+ customers().filter(c=>risk(c)[0]==='r').forEach(c=>alerts.push('🔴 '+esc(c.name)+' ka udhaar '+money(c.due)+' — pehle maango'));
+ DB.products.filter(p=>p.qty<=p.low).forEach(p=>alerts.push('📦 '+esc(p.name)+' stock kam hai ('+p.qty+')'));
+ DB.products.filter(p=>p.exp&&(new Date(p.exp)-Date.now())/864e5<30).forEach(p=>alerts.push('⏰ '+esc(p.name)+' expiry paas hai ('+p.exp+')'));
+ $('alerts').innerHTML=alerts.length?alerts.join('<br>'):'Koi alert nahi. Sab theek hai ✓';
+ $('billList').innerHTML=DB.bills.slice(0,10).map(b=>`<div class="item"><div><b>${b.no}</b> ${esc(b.cust)}<br><span class="mut">${new Date(b.date).toLocaleDateString('en-IN')}</span></div><div>${money(b.total)} ${b.due?'<span class="pill y">Baaki '+money(b.due)+'</span>':'<span class="pill g">Paid</span>'}</div></div>`).join('')||'Abhi koi bill nahi.';
+ renderCust();renderStock();renderSupp();
+ $('reportKpis').innerHTML=[['Kul bikri',money(t.sales)],['Asal profit (kharcha baad)',money(t.profit)],['Kul kharcha',money(t.exp)],['Udhaar bahar',money(t.udhaar)]].map(k=>`<div class="card kpi"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('');
+ $('expList').innerHTML=DB.expenses.slice(0,8).map(e=>`<div class="item"><span>${esc(e.name)}</span><b>${money(e.amt)}</b></div>`).join('');
+ $('audit').innerHTML=DB.audit.length?'<b>Audit record:</b><br>'+DB.audit.slice(0,8).map(a=>esc(a.t)+' — '+esc(a.m)).join('<br>'):'Audit record khali hai.';
+ $('shopName').value=DB.shop.name;$('shopPhone').value=DB.shop.phone;$('shopAddr').value=DB.shop.addr}
+const COLORS=['#2563eb','#16a34a','#dc2626','#d97706','#7c3aed','#0f766e','#be185d','#0b1e3a'];
+$('swatches').innerHTML=COLORS.map(c=>`<div class="sw" style="background:${c}" onclick="DB.shop.color='${c}';save();toast('Rang badal gaya ✓')"></div>`).join('');
+function logoUp(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{DB.shop.logo=r.result;save();toast('Logo lag gaya ✓')};r.readAsDataURL(f)}
+function saveShop(){DB.shop.name=$('shopName').value.trim();DB.shop.phone=$('shopPhone').value.trim();DB.shop.addr=$('shopAddr').value.trim();save();toast('Dukaan save ho gayi ✓')}
+function exportData(){const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(DB));a.download='dukaandesk-backup.json';a.click()}
+function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{DB=JSON.parse(r.result);save();toast('Backup wapas aa gaya ✓')}catch(e){toast('File sahi nahi hai')}};r.readAsText(f)}
+function loadDemo(){if(DB.bills.length&&!confirm('Demo data bharne se maujooda hisaab ke upar demo jud jayega. Theek hai?'))return;
+ DB.shop={name:'Sharma General Store',phone:'9876543210',addr:'Bazaar Road, Varanasi',logo:DB.shop.logo,color:'#16a34a'};
+ DB.products=[{name:'Cheeni 1kg',code:'',cost:38,sale:45,qty:40,exp:'',low:5},{name:'Chai patti 250g',code:'',cost:95,sale:120,qty:3,exp:'2027-01-15',low:5},{name:'Atta 5kg',code:'',cost:210,sale:250,qty:18,exp:'',low:5}];
+ DB.bills=[{no:'DD-1001',date:new Date(Date.now()-40*864e5).toISOString(),cust:'Ramesh',phone:'9876543210',items:[{name:'Atta 5kg',qty:2,rate:250,cost:210}],sub:500,disc:0,tax:0,total:500,paid:200,due:300},
+ {no:'DD-1002',date:new Date().toISOString(),cust:'Sunita',phone:'',items:[{name:'Cheeni 1kg',qty:2,rate:45,cost:38}],sub:90,disc:0,tax:0,total:90,paid:90,due:0}];
+ DB.suppliers=[{name:'Sharma Traders',phone:'',amt:20000,paid:12000,date:new Date().toISOString()}];
+ DB.expenses=[{name:'Bijli bill',amt:850,date:new Date().toISOString()}];
+ save();toast('Demo data bhar gaya — ghuma kar dekho ✓')}
+renderCart();renderAll();
+</script>
+</body>
+</html>
