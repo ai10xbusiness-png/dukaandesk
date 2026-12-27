@@ -48,6 +48,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 6px;b
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--navy);color:#fff;padding:13px 20px;border-radius:999px;display:none;z-index:9;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:8px 0}
 footer{color:var(--mut);font-size:13.5px;padding:24px 14px 40px;text-align:center}
+#invoice{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tpl3 .mut{color:#cbd5e1}.tpl3 th,.tpl3 td{border-color:#334155}
 @media print{header,nav,.noprint,footer{display:none!important}body{background:#fff}main{padding:0}.sec{display:none!important}#sec-invoice{display:block!important}}
 </style>
 </head>
@@ -164,7 +165,7 @@ footer{color:var(--mut);font-size:13.5px;padding:24px 14px 40px;text-align:cente
 <p><b>5.</b> Udhaar page par rang dekho — laal wale ko pehle WhatsApp reminder bhejo.</p>
 <p><b>6.</b> Supplier ka hisaab alag rakho, roz ka profit Profit page par dekho.</p>
 <p><b>7.</b> Hafte me ek baar Home se backup download karke rakh lo.</p></div>
-<details><summary><b>Internet chahiye kya?</b></summary><p>Nahi. Ek baar khulne ke baad hisaab phone me chalta hai. WhatsApp bhejne ke liye internet lagega.</p></details>
+<details><summary><b>Internet chahiye kya?</b></summary><p>Page kholne ke liye internet chahiye. Khula hua page bina internet bhi hisaab karta hai, aur data phone me save rehta hai. WhatsApp bhejne ke liye internet lagega.</p></details>
 <details><summary><b>Mera data kahan rehta hai?</b></summary><p>Aapke apne phone/browser me. Koi server nahi, isliye kharcha bhi nahi. Backup file download karke surakshit rakho.</p></details>
 <details><summary><b>Udhaar ka rang kaise banta hai?</b></summary><p>Kitna paisa baaki hai aur kitne din purana hai — dono dekh kar hara, peela ya laal rang aata hai.</p></details>
 <details><summary><b>Staff chori kaise pakdegi?</b></summary><p>PIN lagao, aur bill delete ya bada discount audit record me dikhega — kisne kab kiya.</p></details>
@@ -174,38 +175,59 @@ footer{color:var(--mut);font-size:13.5px;padding:24px 14px 40px;text-align:cente
 <div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
-const money=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN');
-let DB=JSON.parse(localStorage.getItem('dukaandesk')||'null')||{shop:{name:'',phone:'',addr:'',logo:'',color:'#2563eb'},bills:[],products:[],suppliers:[],expenses:[],audit:[],pin:'',seq:1001};
+const money=n=>{const v=+n||0;return '₹'+v.toLocaleString('en-IN',{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2})};
+function normalizeDB(d){const base={shop:{name:'',phone:'',addr:'',logo:'',color:'#2563eb'},bills:[],products:[],suppliers:[],expenses:[],audit:[],pin:'',seq:1001};
+ if(!d||typeof d!=='object')return base;
+ const out={...base,...d,shop:{...base.shop,...(d.shop||{})}};
+ ['bills','products','suppliers','expenses','audit'].forEach(k=>{if(!Array.isArray(out[k]))out[k]=[]});
+ out.seq=Math.max(1001,+out.seq||1001);return out}
+let DB;try{DB=normalizeDB(JSON.parse(localStorage.getItem('dukaandesk')||'null'))}catch(e){DB=normalizeDB(null)}
 let cart=[],lastBill=null;
-function save(){localStorage.setItem('dukaandesk',JSON.stringify(DB));renderAll()}
+function save(){try{localStorage.setItem('dukaandesk',JSON.stringify(DB))}catch(e){toast('Phone storage bhar gaya — backup download karke purana data saaf karo')}renderAll()}
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
 function audit(m){DB.audit.unshift({t:new Date().toLocaleString('en-IN'),m});DB.audit=DB.audit.slice(0,30)}
 function show(s){document.querySelectorAll('.sec').forEach(e=>e.classList.remove('on'));$('sec-'+s).classList.add('on');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));window.scrollTo(0,0)}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.s));
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function billCalc(){const sub=cart.reduce((a,i)=>a+i.qty*i.rate,0);const disc=Math.min(+$('bDisc').value||0,sub);const tax=(sub-disc)*(+$('bTax').value||0)/100;return{sub,disc,tax,total:sub-disc+tax}}
+function findProduct(name){const n=String(name||'').trim().toLowerCase();if(!n)return null;
+ return DB.products.find(p=>p.name.toLowerCase()===n)||DB.products.find(p=>p.name.toLowerCase().startsWith(n)||n.startsWith(p.name.toLowerCase()))||DB.products.find(p=>p.name.toLowerCase().includes(n)||n.includes(p.name.toLowerCase()))||null}
+function billCalc(){const sub=cart.reduce((a,i)=>a+i.qty*i.rate,0);const disc=Math.max(0,Math.min(+$('bDisc').value||0,sub));const taxPct=Math.max(0,Math.min(+$('bTax').value||0,100));const tax=(sub-disc)*taxPct/100;return{sub,disc,tax,total:sub-disc+tax}}
 function renderCart(){$('billItems').innerHTML=cart.length?'<table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th><th></th></tr>'+cart.map((i,x)=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${money(i.rate)}</td><td>${money(i.qty*i.rate)}</td><td><button class="btn2" onclick="cart.splice(${x},1);renderCart()">✕</button></td></tr>`).join('')+'</table>':'<p class="mut">Item add karo — neeche se ya bolkar.</p>';const c=billCalc();$('billTotal').textContent='Total '+money(c.total)+(c.tax?' (tax '+money(c.tax)+')':'')}
 ['bDisc','bTax'].forEach(id=>$(id).addEventListener('input',renderCart));
-function addItem(name,qty,rate){name=(name||$('iName').value).trim();qty=+(qty??$('iQty').value)||0;rate=+(rate??$('iRate').value)||0;
- if(!name||qty<=0){toast('Item naam aur qty daalo');return}
- const p=DB.products.find(p=>p.name.toLowerCase()===name.toLowerCase());
- if(!rate&&p)rate=p.sale;
- cart.push({name,qty,rate,cost:p?p.cost:0});$('iName').value='';$('iRate').value='';renderCart()}
-function parseVoice(txt){txt=txt.toLowerCase().replace(/kilo|kg|packet|piece|pcs/g,' ').trim();
+function addItem(name,qty,rate){name=(name||$('iName').value).trim();qty=+(qty??$('iQty').value)||0;rate=Math.max(0,+(rate??$('iRate').value)||0);
+ if(!name||qty<=0||!isFinite(qty)){toast('Item naam aur qty daalo');return}
+ const p=findProduct(name);
+ if(p){name=p.name;if(!rate)rate=p.sale}
+ if(!rate)toast('Rate 0 hai — rate daal do warna bill me paisa nahi judega');
+ cart.push({name,qty,rate,cost:p?p.cost:0});$('iName').value='';$('iRate').value='';$('iQty').value=1;renderCart()}
+function parseVoice(txt){txt=String(txt||'').toLowerCase()
+ .replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d))
+ .replace(/\bek\b/g,'1').replace(/\bdo\b/g,'2').replace(/\bteen\b/g,'3').replace(/\bchar\b/g,'4').replace(/\bpaanch\b/g,'5')
+ .replace(/(^|\s)एक(?=\s|$)/g,'$11').replace(/(^|\s)दो(?=\s|$)/g,'$12').replace(/(^|\s)तीन(?=\s|$)/g,'$13').replace(/(^|\s)चार(?=\s|$)/g,'$14').replace(/(^|\s)(पाँच|पांच)(?=\s|$)/g,'$15')
+ .replace(/kilo|kg|packet|piece|pcs|किलो|पैकेट|पीस|ग्राम|gram/g,' ').replace(/\s+/g,' ').trim();
  const m=txt.match(/(\d+(?:\.\d+)?)\s+(.+?)(?:\s+(\d+(?:\.\d+)?))?$/);
  if(m){addItem(m[2].trim(),+m[1],m[3]?+m[3]:0)}else if(txt){addItem(txt,1,0)}}
-$('voiceText').addEventListener('change',e=>{e.target.value.split(',').forEach(parseVoice);e.target.value=''});
+function voiceTextGo(){const v=$('voiceText').value;if(!v.trim())return;v.split(',').forEach(parseVoice);$('voiceText').value=''}
+$('voiceText').addEventListener('change',voiceTextGo);
+$('voiceText').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();voiceTextGo()}});
 function voiceBill(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){toast('Is phone me mic wala bill nahi chalega — likh kar add karo');$('voiceText').focus();return}
  const r=new SR();r.lang='hi-IN';r.onresult=e=>{const t=e.results[0][0].transcript;toast('Suna: '+t);t.split(/,| aur /).forEach(parseVoice)};
  r.onerror=()=>toast('Mic nahi chala — likh kar add karo');r.start();toast('🎤 Bolo...')}
 function saveBill(){if(!cart.length){toast('Pehle item add karo');return}
- const c=billCalc();let paid=$('bPaid').value===''?c.total:Math.min(+$('bPaid').value||0,c.total);
+ const c=billCalc();let paid=$('bPaid').value===''?c.total:Math.max(0,Math.min(+$('bPaid').value||0,c.total));
  const bill={no:'DD-'+(DB.seq++),date:new Date().toISOString(),cust:$('bCust').value.trim()||'Customer',phone:$('bPhone').value.trim(),items:cart.slice(),...c,paid,due:c.total-paid};
  DB.bills.unshift(bill);
- cart.forEach(i=>{const p=DB.products.find(p=>p.name.toLowerCase()===i.name.toLowerCase());if(p)p.qty=Math.max(0,p.qty-i.qty)});
+ cart.forEach(i=>{const p=findProduct(i.name);if(p)p.qty=Math.max(0,p.qty-i.qty)});
  if(c.disc>c.sub*0.2&&c.disc>0)audit('Bada discount '+money(c.disc)+' bill '+bill.no);
- lastBill=bill;cart=[];$('bPaid').value='';renderCart();save();renderInvoice();show('invoice');toast('Bill ban gaya ✓')}
+ lastBill=bill;cart=[];['bPaid','bCust','bPhone'].forEach(id=>$(id).value='');$('bDisc').value=0;$('bTax').value=0;renderCart();save();renderInvoice();show('invoice');toast('Bill ban gaya ✓')}
+function viewBill(x){lastBill=DB.bills[x];renderInvoice();show('invoice')}
+function deleteBill(x){const b=DB.bills[x];if(!b)return;
+ if(DB.pin&&prompt('Staff PIN daalo — bill delete karne ke liye')!==DB.pin){toast('PIN galat hai');return}
+ if(!confirm('Bill '+b.no+' delete karein? Stock wapas jud jayega.'))return;
+ b.items.forEach(i=>{const p=findProduct(i.name);if(p)p.qty+=i.qty});
+ DB.bills.splice(x,1);audit('Bill '+b.no+' delete kiya ('+money(b.total)+')');
+ if(lastBill===b)lastBill=null;save();toast('Bill delete ho gaya, record audit me hai')}
 function renderInvoice(){const b=lastBill||DB.bills[0];if(!b)return;lastBill=b;
  const inv=$('invoice');inv.className='tpl'+$('tpl').value;
  inv.innerHTML=`<div class="top"><div class="brand"><div class="logo">${DB.shop.logo?`<img src="${DB.shop.logo}">`:esc((DB.shop.name||'D')[0].toUpperCase())}</div>
@@ -217,35 +239,51 @@ function renderInvoice(){const b=lastBill||DB.bills[0];if(!b)return;lastBill=b;
  <p class="mut">Dhanyavaad! Phir aaiyega 🙏<br><small>Invoice by DukaanDesk · AI 10X Business</small></p></div>`}
 function waInvoice(){const b=lastBill;if(!b)return;const msg=`Namaste ${b.cust} ji, ${DB.shop.name||'hamari dukaan'} se aapka bill ${b.no}: Total ${money(b.total)}, mila ${money(b.paid)}, baaki ${money(b.due)}. Dhanyavaad!`;
  openWA(b.phone,msg)}
-function openWA(phone,msg){const p=String(phone||'').replace(/\D/g,'');const num=p.length===10?'91'+p:p;
- window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank')}
+function openWA(phone,msg){const p=String(phone||'').replace(/\D/g,'');
+ if(p&&p.length<10){toast('Mobile number adhoora hai — sahi number daalo');return}
+ const num=p.length===10?'91'+p:p;
+ window.open(num?'https://wa.me/'+num+'?text='+encodeURIComponent(msg):'https://wa.me/?text='+encodeURIComponent(msg),'_blank')}
 function customers(){const map={};DB.bills.forEach(b=>{if(b.due>0){const k=b.cust.toLowerCase();map[k]=map[k]||{name:b.cust,phone:b.phone,due:0,oldest:b.date};map[k].due+=b.due;if(b.date<map[k].oldest)map[k].oldest=b.date;if(b.phone)map[k].phone=b.phone}});
  return Object.values(map).sort((a,b)=>b.due-a.due)}
 function risk(c){const days=(Date.now()-new Date(c.oldest))/864e5;if(days>30||c.due>10000)return['r','🔴 Laal — pehle maango'];if(days>7||c.due>3000)return['y','🟡 Peela — dhyaan do'];return['g','🟢 Hara — theek hai']}
-function renderCust(){const cs=customers();$('custList').innerHTML=cs.length?cs.map(c=>{const r=risk(c);return `<div class="item"><div><b>${esc(c.name)}</b> <span class="pill ${r[0]}">${r[1]}</span><br><span class="mut">${esc(c.phone)} · sabse purana ${new Date(c.oldest).toLocaleDateString('en-IN')}</span></div>
+let custCache=[];
+function renderCust(){custCache=customers();$('custList').innerHTML=custCache.length?custCache.map((c,x)=>{const r=risk(c);return `<div class="item"><div><b>${esc(c.name)}</b> <span class="pill ${r[0]}">${r[1]}</span><br><span class="mut">${esc(c.phone)} · sabse purana ${new Date(c.oldest).toLocaleDateString('en-IN')}</span></div>
  <div style="text-align:right"><div class="big">${money(c.due)}</div>
- <button class="btn3" onclick="openWA('${esc(c.phone)}','Namaste ${esc(c.name)} ji, aapka udhaar ${money(c.due)} baaki hai. Kripya jald de dijiye. Dhanyavaad — ${esc(DB.shop.name||'Dukaan')}')">WhatsApp reminder</button>
- <button class="btn2" onclick="payCust('${esc(c.name)}')">Paisa mila</button></div></div>`}).join(''):'Abhi koi udhaar nahi.'}
-function payCust(name){const amt=+prompt(name+' se kitna paisa mila? ₹');if(!amt||amt<=0)return;let left=amt;
- DB.bills.filter(b=>b.cust===name&&b.due>0).reverse().forEach(b=>{const pay=Math.min(left,b.due);b.paid+=pay;b.due-=pay;left-=pay});
- audit(name+' se '+money(amt)+' mila');save();toast('Hisaab update ho gaya ✓')}
+ <button class="btn3" onclick="waCust(${x})">WhatsApp reminder</button>
+ <button class="btn2" onclick="payCust(${x})">Paisa mila</button></div></div>`}).join(''):'Abhi koi udhaar nahi.'}
+function waCust(x){const c=custCache[x];if(!c)return;openWA(c.phone,'Namaste '+c.name+' ji, aapka udhaar '+money(c.due)+' baaki hai. Kripya jald de dijiye. Dhanyavaad — '+(DB.shop.name||'Dukaan'))}
+function payCust(x){const c=custCache[x];if(!c)return;let amt=+prompt(c.name+' se kitna paisa mila? ₹ (baaki '+money(c.due)+')');if(!amt||amt<=0)return;
+ if(amt>c.due){toast('Baaki sirf '+money(c.due)+' hai — utna hi liya');amt=c.due}
+ let left=amt;
+ DB.bills.filter(b=>b.cust.toLowerCase()===c.name.toLowerCase()&&b.due>0).slice().reverse().forEach(b=>{const pay=Math.min(left,b.due);b.paid+=pay;b.due-=pay;left-=pay});
+ audit(c.name+' se '+money(amt)+' mila');save();toast('Hisaab update ho gaya ✓')}
 function addProduct(){const name=$('pName').value.trim();if(!name){toast('Product naam daalo');return}
- DB.products.push({name,code:$('pCode').value.trim(),cost:+$('pCost').value||0,sale:+$('pSale').value||0,qty:+$('pQty').value||0,exp:$('pExp').value,low:+$('pLow').value||5});
- ['pName','pCode','pCost','pSale'].forEach(id=>$(id).value='');save();toast('Product add ho gaya ✓')}
+ const data={name,code:$('pCode').value.trim(),cost:Math.max(0,+$('pCost').value||0),sale:Math.max(0,+$('pSale').value||0),qty:Math.max(0,+$('pQty').value||0),exp:$('pExp').value,low:Math.max(0,+$('pLow').value||5)};
+ const old=DB.products.find(p=>p.name.toLowerCase()===name.toLowerCase());
+ if(old){old.qty+=data.qty;if(data.cost)old.cost=data.cost;if(data.sale)old.sale=data.sale;if(data.code)old.code=data.code;if(data.exp)old.exp=data.exp;old.low=data.low;toast('Product pehle se tha — stock jud gaya ✓')}
+ else{DB.products.push(data);toast('Product add ho gaya ✓')}
+ ['pName','pCode','pCost','pSale'].forEach(id=>$(id).value='');$('pQty').value=0;save()}
+function expiryDays(exp){if(!exp)return 999;const t=new Date();t.setHours(0,0,0,0);const e=new Date(exp+'T00:00:00');return Math.round((e-t)/864e5)}
 function renderStock(){const q=($('pSearch').value||'').toLowerCase();
- $('stockList').innerHTML=DB.products.filter(p=>p.name.toLowerCase().includes(q)).map((p,x)=>{const days=p.exp?(new Date(p.exp)-Date.now())/864e5:999;
- return `<div class="item"><div><b>${esc(p.name)}</b> ${p.qty<=p.low?'<span class="pill r">Stock kam</span>':''} ${days<0?'<span class="pill r">Expiry khatm</span>':days<30?'<span class="pill y">Expiry '+Math.ceil(days)+' din</span>':''}<br>
+ $('stockList').innerHTML=DB.products.map((p,x)=>({p,x})).filter(o=>o.p.name.toLowerCase().includes(q)).map(({p,x})=>{const days=expiryDays(p.exp);
+ return `<div class="item"><div><b>${esc(p.name)}</b> ${p.qty<=p.low?'<span class="pill r">Stock kam</span>':''} ${days<0?'<span class="pill r">Expiry khatm</span>':days<30?'<span class="pill y">Expiry '+days+' din</span>':''}<br>
  <span class="mut">Cost ${money(p.cost)} · Sale ${money(p.sale)} · Margin ${money(p.sale-p.cost)}</span></div>
- <div class="big">${p.qty}</div></div>`}).join('')||'<p class="mut">Abhi koi product nahi.</p>'}
+ <div style="text-align:right"><div class="big">${p.qty}</div>
+ <button class="btn2" onclick="stockQty(${x},1)">+1</button> <button class="btn2" onclick="stockQty(${x},-1)">−1</button>
+ <button class="btn2" onclick="delProduct(${x})">✕</button></div></div>`}).join('')||'<p class="mut">Abhi koi product nahi.</p>'}
+function stockQty(x,d){const p=DB.products[x];if(!p)return;p.qty=Math.max(0,p.qty+d);save()}
+function delProduct(x){const p=DB.products[x];if(!p||!confirm(p.name+' product delete karein?'))return;DB.products.splice(x,1);audit('Product delete: '+p.name);save()}
 function addSupplier(){const name=$('sName').value.trim();if(!name){toast('Supplier naam daalo');return}
- DB.suppliers.push({name,phone:$('sPhone').value.trim(),amt:+$('sAmt').value||0,paid:+$('sPaid').value||0,date:new Date().toISOString()});
+ const amt=Math.max(0,+$('sAmt').value||0);DB.suppliers.push({name,phone:$('sPhone').value.trim(),amt,paid:Math.max(0,Math.min(+$('sPaid').value||0,amt)),date:new Date().toISOString()});
  ['sName','sPhone','sAmt'].forEach(id=>$(id).value='');save();toast('Supplier hisaab add ho gaya ✓')}
 function renderSupp(){$('suppList').innerHTML=DB.suppliers.length?DB.suppliers.map((s,x)=>`<div class="item"><div><b>${esc(s.name)}</b><br><span class="mut">Maal ${money(s.amt)} · diya ${money(s.paid)}</span></div>
- <div style="text-align:right"><div class="big">${money(s.amt-s.paid)}</div><button class="btn2" onclick="paySupp(${x})">Paisa diya</button></div></div>`).join(''):'Abhi koi supplier hisaab nahi.'}
-function paySupp(x){const amt=+prompt(DB.suppliers[x].name+' ko kitna diya? ₹');if(!amt||amt<=0)return;DB.suppliers[x].paid+=amt;save()}
-function addExpense(){const name=$('eName').value.trim(),amt=+$('eAmt').value||0;if(!name||!amt){toast('Kharcha aur rakam daalo');return}
+ <div style="text-align:right"><div class="big">${money(Math.max(0,s.amt-s.paid))}</div><button class="btn2" onclick="paySupp(${x})">Paisa diya</button> <button class="btn2" onclick="delSupp(${x})">✕</button></div></div>`).join(''):'Abhi koi supplier hisaab nahi.'}
+function delSupp(x){const s=DB.suppliers[x];if(!s||!confirm(s.name+' ka hisaab delete karein?'))return;DB.suppliers.splice(x,1);audit('Supplier delete: '+s.name);save()}
+function paySupp(x){const s=DB.suppliers[x];const due=Math.max(0,s.amt-s.paid);let amt=+prompt(s.name+' ko kitna diya? ₹ (baaki '+money(due)+')');if(!amt||amt<=0)return;if(amt>due){toast('Baaki sirf '+money(due)+' hai');amt=due}s.paid+=amt;audit(s.name+' ko '+money(amt)+' diya');save()}
+function addExpense(){const name=$('eName').value.trim(),amt=+$('eAmt').value||0;if(!name||amt<=0){toast('Kharcha aur sahi rakam daalo');return}
  DB.expenses.unshift({name,amt,date:new Date().toISOString()});$('eName').value='';$('eAmt').value='';save()}
-function setPin(){const p=$('pin').value.trim();if(p.length<4){toast('4 digit PIN daalo');return}DB.pin=p;save();toast('Staff PIN lag gaya ✓')}
+function delExpense(x){if(!DB.expenses[x]||!confirm('Ye kharcha delete karein?'))return;DB.expenses.splice(x,1);save()}
+function setPin(){const p=$('pin').value.trim();if(!/^\d{4,6}$/.test(p)){toast('PIN sirf 4-6 digit ka rakho');return}if(DB.pin&&prompt('Purana PIN daalo, tabhi naya lagega')!==DB.pin){toast('Purana PIN galat hai');return}DB.pin=p;$('pin').value='';audit('Staff PIN set/badla');save();toast('Staff PIN lag gaya ✓')}
 function totals(){const today=new Date().toDateString();
  const sales=DB.bills.reduce((a,b)=>a+b.total,0),todaySales=DB.bills.filter(b=>new Date(b.date).toDateString()===today).reduce((a,b)=>a+b.total,0);
  const udhaar=DB.bills.reduce((a,b)=>a+b.due,0);
@@ -261,27 +299,32 @@ function renderAll(){const t=totals();
  const alerts=[];
  customers().filter(c=>risk(c)[0]==='r').forEach(c=>alerts.push('🔴 '+esc(c.name)+' ka udhaar '+money(c.due)+' — pehle maango'));
  DB.products.filter(p=>p.qty<=p.low).forEach(p=>alerts.push('📦 '+esc(p.name)+' stock kam hai ('+p.qty+')'));
- DB.products.filter(p=>p.exp&&(new Date(p.exp)-Date.now())/864e5<30).forEach(p=>alerts.push('⏰ '+esc(p.name)+' expiry paas hai ('+p.exp+')'));
+ DB.products.filter(p=>p.exp&&expiryDays(p.exp)<30).forEach(p=>alerts.push('⏰ '+esc(p.name)+' expiry paas hai ('+p.exp+')'));
  $('alerts').innerHTML=alerts.length?alerts.join('<br>'):'Koi alert nahi. Sab theek hai ✓';
- $('billList').innerHTML=DB.bills.slice(0,10).map(b=>`<div class="item"><div><b>${b.no}</b> ${esc(b.cust)}<br><span class="mut">${new Date(b.date).toLocaleDateString('en-IN')}</span></div><div>${money(b.total)} ${b.due?'<span class="pill y">Baaki '+money(b.due)+'</span>':'<span class="pill g">Paid</span>'}</div></div>`).join('')||'Abhi koi bill nahi.';
+ $('billList').innerHTML=DB.bills.slice(0,10).map((b,x)=>`<div class="item"><div><b>${esc(b.no)}</b> ${esc(b.cust)}<br><span class="mut">${new Date(b.date).toLocaleDateString('en-IN')}</span></div><div style="text-align:right">${money(b.total)} ${b.due?'<span class="pill y">Baaki '+money(b.due)+'</span>':'<span class="pill g">Paid</span>'}<br><button class="btn2" onclick="viewBill(${x})">Invoice</button> <button class="btn2" onclick="deleteBill(${x})">Delete</button></div></div>`).join('')||'Abhi koi bill nahi.';
  renderCust();renderStock();renderSupp();
  $('reportKpis').innerHTML=[['Kul bikri',money(t.sales)],['Asal profit (kharcha baad)',money(t.profit)],['Kul kharcha',money(t.exp)],['Udhaar bahar',money(t.udhaar)]].map(k=>`<div class="card kpi"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('');
- $('expList').innerHTML=DB.expenses.slice(0,8).map(e=>`<div class="item"><span>${esc(e.name)}</span><b>${money(e.amt)}</b></div>`).join('');
+ $('expList').innerHTML=DB.expenses.slice(0,8).map((e,x)=>`<div class="item"><span>${esc(e.name)}</span><span><b>${money(e.amt)}</b> <button class="btn2" onclick="delExpense(${x})">✕</button></span></div>`).join('');
  $('audit').innerHTML=DB.audit.length?'<b>Audit record:</b><br>'+DB.audit.slice(0,8).map(a=>esc(a.t)+' — '+esc(a.m)).join('<br>'):'Audit record khali hai.';
- $('shopName').value=DB.shop.name;$('shopPhone').value=DB.shop.phone;$('shopAddr').value=DB.shop.addr}
+ [['shopName',DB.shop.name],['shopPhone',DB.shop.phone],['shopAddr',DB.shop.addr]].forEach(([id,v])=>{if(document.activeElement!==$(id))$(id).value=v||''});
+ document.querySelectorAll('.sw').forEach(el=>el.classList.toggle('on',el.dataset.c===(DB.shop.color||'#2563eb')))}
 const COLORS=['#2563eb','#16a34a','#dc2626','#d97706','#7c3aed','#0f766e','#be185d','#0b1e3a'];
-$('swatches').innerHTML=COLORS.map(c=>`<div class="sw" style="background:${c}" onclick="DB.shop.color='${c}';save();toast('Rang badal gaya ✓')"></div>`).join('');
-function logoUp(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{DB.shop.logo=r.result;save();toast('Logo lag gaya ✓')};r.readAsDataURL(f)}
+$('swatches').innerHTML=COLORS.map(c=>`<div class="sw" data-c="${c}" style="background:${c}" onclick="DB.shop.color='${c}';save();toast('Rang badal gaya ✓')"></div>`).join('');
+function logoUp(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');const sc=Math.min(1,256/Math.max(img.width,img.height));
+ cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+ DB.shop.logo=cv.toDataURL('image/png');save();toast('Logo lag gaya ✓')};img.onerror=()=>toast('Ye photo nahi khuli — dusri photo chuno');img.src=r.result};
+ r.readAsDataURL(f);inp.value=''}
 function saveShop(){DB.shop.name=$('shopName').value.trim();DB.shop.phone=$('shopPhone').value.trim();DB.shop.addr=$('shopAddr').value.trim();save();toast('Dukaan save ho gayi ✓')}
-function exportData(){const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(DB));a.download='dukaandesk-backup.json';a.click()}
-function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{DB=JSON.parse(r.result);save();toast('Backup wapas aa gaya ✓')}catch(e){toast('File sahi nahi hai')}};r.readAsText(f)}
-function loadDemo(){if(DB.bills.length&&!confirm('Demo data bharne se maujooda hisaab ke upar demo jud jayega. Theek hai?'))return;
+function exportData(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB)],{type:'application/json'}));a.download='dukaandesk-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!=='object'||!Array.isArray(d.bills))throw 0;DB=normalizeDB(d);lastBill=null;save();toast('Backup wapas aa gaya ✓')}catch(e){toast('File sahi nahi hai — DukaanDesk backup file chuno')}};r.readAsText(f);inp.value=''}
+function loadDemo(){if(DB.bills.length&&!confirm('Demo data bharne se maujooda bills/stock/supplier demo se BADAL jayenge. Pehle backup le lo. Phir bhi demo bharein?'))return;
  DB.shop={name:'Sharma General Store',phone:'9876543210',addr:'Bazaar Road, Varanasi',logo:DB.shop.logo,color:'#16a34a'};
  DB.products=[{name:'Cheeni 1kg',code:'',cost:38,sale:45,qty:40,exp:'',low:5},{name:'Chai patti 250g',code:'',cost:95,sale:120,qty:3,exp:'2027-01-15',low:5},{name:'Atta 5kg',code:'',cost:210,sale:250,qty:18,exp:'',low:5}];
  DB.bills=[{no:'DD-1001',date:new Date(Date.now()-40*864e5).toISOString(),cust:'Ramesh',phone:'9876543210',items:[{name:'Atta 5kg',qty:2,rate:250,cost:210}],sub:500,disc:0,tax:0,total:500,paid:200,due:300},
  {no:'DD-1002',date:new Date().toISOString(),cust:'Sunita',phone:'',items:[{name:'Cheeni 1kg',qty:2,rate:45,cost:38}],sub:90,disc:0,tax:0,total:90,paid:90,due:0}];
  DB.suppliers=[{name:'Sharma Traders',phone:'',amt:20000,paid:12000,date:new Date().toISOString()}];
- DB.expenses=[{name:'Bijli bill',amt:850,date:new Date().toISOString()}];
+ DB.expenses=[{name:'Bijli bill',amt:850,date:new Date().toISOString()}];DB.seq=Math.max(DB.seq,1003);
  save();toast('Demo data bhar gaya — ghuma kar dekho ✓')}
 renderCart();renderAll();
 </script>
