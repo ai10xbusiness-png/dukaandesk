@@ -328,5 +328,64 @@ function loadDemo(){if(DB.bills.length&&!confirm('Demo data bharne se maujooda b
  save();toast('Demo data bhar gaya — ghuma kar dekho ✓')}
 renderCart();renderAll();
 </script>
+
+<div id="ddGate" style="display:none;position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#071a33,#0b2a52 55%,#3b1054);overflow:auto;padding:22px 16px;font-family:inherit">
+ <div style="max-width:430px;margin:24px auto;background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 18px 50px rgba(0,0,0,.35)">
+  <div style="text-align:center;font-size:26px;font-weight:800;color:#0b2a52">DukaanDesk</div>
+  <p style="text-align:center;color:#444;margin:8px 0 4px">Bill, udhaar, stock aur munafa — sab mobile me.</p>
+  <p style="text-align:center;color:#0a7d42;font-weight:700;margin:0 0 18px">7 din FREE demo</p>
+  <div id="ddGateForm">
+   <label style="font-weight:700;font-size:14px">Aapka naam</label>
+   <input id="gName" type="text" placeholder="Jaise: Ramesh Kumar" style="width:100%;box-sizing:border-box;padding:13px;margin:6px 0 14px;border:1.5px solid #ccd6e4;border-radius:12px;font-size:16px">
+   <label style="font-weight:700;font-size:14px">Dukaan ka naam</label>
+   <input id="gShop" type="text" placeholder="Jaise: Ramesh General Store" style="width:100%;box-sizing:border-box;padding:13px;margin:6px 0 14px;border:1.5px solid #ccd6e4;border-radius:12px;font-size:16px">
+   <label style="font-weight:700;font-size:14px">Mobile number</label>
+   <input id="gPhone" type="tel" inputmode="numeric" placeholder="10 digit mobile number" style="width:100%;box-sizing:border-box;padding:13px;margin:6px 0 14px;border:1.5px solid #ccd6e4;border-radius:12px;font-size:16px">
+   <label style="font-weight:700;font-size:14px">Email</label>
+   <input id="gEmail" type="email" placeholder="aapka@email.com" style="width:100%;box-sizing:border-box;padding:13px;margin:6px 0 14px;border:1.5px solid #ccd6e4;border-radius:12px;font-size:16px">
+   <label style="font-weight:700;font-size:14px">Dukaan kahan hai? (sheher / area)</label>
+   <input id="gCity" type="text" placeholder="Jaise: Varanasi, Lanka" style="width:100%;box-sizing:border-box;padding:13px;margin:6px 0 6px;border:1.5px solid #ccd6e4;border-radius:12px;font-size:16px">
+   <p id="gErr" style="color:#c0392b;font-size:14px;min-height:18px;margin:4px 0"></p>
+   <button id="gBtn" style="width:100%;padding:15px;border:0;border-radius:13px;background:linear-gradient(90deg,#0891d6,#c026d3);color:#fff;font-size:17px;font-weight:800;cursor:pointer">7 din FREE demo shuru karo</button>
+   <p style="text-align:center;color:#777;font-size:12px;margin-top:12px">Details sirf demo shuru karne aur sampark ke liye. Data aapke phone me rehta hai.</p>
+  </div>
+  <div id="ddGateExpired" style="display:none;text-align:center">
+   <p style="font-size:19px;font-weight:800;color:#0b2a52">Aapka 7 din ka FREE demo pura ho gaya</p>
+   <p style="color:#444">Aapka data isi phone me surakshit hai. Aage use karne aur apni dukaan ke naam/logo wala version lene ke liye WhatsApp par baat karo.</p>
+   <a href="https://wa.me/919569048004?text=Hello%2C%20mera%20DukaanDesk%20demo%20pura%20ho%20gaya.%20Mujhe%20aage%20ka%20version%20chahiye." target="_blank" rel="noopener" style="display:block;margin-top:16px;background:#25d366;color:#fff;padding:15px;border-radius:13px;font-weight:800;text-decoration:none">💬 WhatsApp par baat karo</a>
+  </div>
+  <p style="text-align:center;color:#999;font-size:12px;margin-top:16px">DukaanDesk by AI 10X Business · Founder Shahnavaz Ansari</p>
+ </div>
+</div>
+<script>
+(function(){
+ var KEY='dd_gate_v1', DAY=864e5;
+ function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+ var gate=document.getElementById('ddGate'), rec=load(), now=Date.now();
+ if(rec&&rec.start){
+   if(now-rec.start<7*DAY){return}
+   gate.style.display='block';
+   document.getElementById('ddGateForm').style.display='none';
+   document.getElementById('ddGateExpired').style.display='block';
+   return;
+ }
+ gate.style.display='block';
+ document.getElementById('gBtn').addEventListener('click',function(){
+   var name=document.getElementById('gName').value.trim(),
+       shop=document.getElementById('gShop').value.trim(),
+       phone=document.getElementById('gPhone').value.replace(/\D/g,'').slice(-10),
+       email=document.getElementById('gEmail').value.trim(),
+       city=document.getElementById('gCity').value.trim(),
+       err=document.getElementById('gErr');
+   if(!name||!shop||!city){err.textContent='Naam, dukaan ka naam aur dukaan kahan hai — ye bharna zaroori hai.';return}
+   if(phone.length!==10){err.textContent='Sahi 10 digit mobile number dalo.';return}
+   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Sahi email dalo.';return}
+   var data={name:name,shop:shop,phone:phone,email:email,city:city,tool:'dukaandesk',source:'dukaandesk-gate',start:Date.now()};
+   try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+   try{fetch('https://n8n.umirai.ai/webhook/ai10x-tools-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(function(){})}catch(e){}
+   gate.style.display='none';
+ });
+})();
+</script>
 </body>
 </html>
