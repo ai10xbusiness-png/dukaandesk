@@ -387,5 +387,22 @@ renderCart();renderAll();
  });
 })();
 </script>
+
+<script>
+(function(){
+ var DAY=864e5, now=Date.now();
+ var last=+localStorage.getItem('dd_last_backup')||0;
+ var snooze=+localStorage.getItem('dd_backup_snooze')||0;
+ var hasData=false; try{hasData=typeof DB!=='undefined'&&DB&&((DB.bills&&DB.bills.length)||(DB.products&&DB.products.length))}catch(e){}
+ if(!hasData||now-snooze<DAY)return;
+ if(last&&now-last<3*DAY)return;
+ var bar=document.createElement('div');
+ bar.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;background:#fff7e6;border:2px solid #f5a623;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:15px;color:#5a3b00';
+ bar.innerHTML='<b>⚠ Apna data surakshit karo</b><br>Bill aur udhaar ka data isi phone me hai. Phone badla ya data clear hua to hisaab ja sakta hai. Backup download karke rakh lo.<div style="display:flex;gap:10px;margin-top:10px"><button id="ddBkBtn" style="flex:1;padding:12px;border:0;border-radius:11px;background:#f5a623;color:#fff;font-weight:800;font-size:15px">⬇ Backup download karo</button><button id="ddBkLater" style="padding:12px 16px;border:1.5px solid #ccc;border-radius:11px;background:#fff;font-weight:700">Baad me</button></div>';
+ document.body.appendChild(bar);
+ document.getElementById('ddBkBtn').onclick=function(){try{exportData()}catch(e){} localStorage.setItem('dd_last_backup',String(Date.now())); bar.remove();};
+ document.getElementById('ddBkLater').onclick=function(){localStorage.setItem('dd_backup_snooze',String(Date.now())); bar.remove();};
+})();
+</script>
 </body>
 </html>
