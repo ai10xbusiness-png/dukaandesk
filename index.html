@@ -21,7 +21,7 @@ header{background:linear-gradient(120deg,var(--navy),var(--navy2) 55%,#3b0764);c
 .logo img{width:100%;height:100%;object-fit:cover}
 h1{margin:0;font-size:30px;letter-spacing:.2px}h1 span{background:linear-gradient(90deg,var(--cyan),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{opacity:.88;margin:6px 0 0;font-size:15px}.founder{font-size:12.5px;opacity:.75;margin-top:4px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;max-width:100%}nav button{flex:0 1 auto;white-space:nowrap}@media(max-width:560px){nav button{padding:9px 11px;font-size:14px}}
 nav button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);padding:10px 14px;border-radius:999px;font-size:15px;cursor:pointer}
 nav button.on{background:linear-gradient(90deg,var(--cyan),var(--blue));border-color:transparent;font-weight:700}
 main{padding:18px 0 90px}
@@ -79,7 +79,7 @@ footer{color:var(--mut);font-size:13.5px;padding:24px 14px 40px;text-align:cente
 <div class="row"><div><label>Customer naam</label><input id="bCust" placeholder="e.g. Ramesh"></div>
 <div><label>Customer mobile (WhatsApp)</label><input id="bPhone" inputmode="tel" placeholder="9876543210"></div></div>
 <label>🎤 Bolkar bill — mic dabao aur bolo “2 kilo cheeni, 1 packet chai”</label>
-<div class="row"><button class="btn2" onclick="voiceBill()">🎤 Bolkar item add karo</button><input id="voiceText" placeholder="ya yahan likho: 2 cheeni 45"></div>
+<div class="row"><button class="btn2" onclick="voiceBill()">🎤 Bolkar item add karo</button><input id="voiceText" placeholder="2 cheeni 45"></div>
 <div id="billItems"></div>
 <div class="row"><div><label>Item naam</label><input id="iName" placeholder="Cheeni 1kg"></div>
 <div><label>Qty</label><input id="iQty" type="number" value="1" min="0" step="any"></div>
@@ -157,7 +157,7 @@ footer{color:var(--mut);font-size:13.5px;padding:24px 14px 40px;text-align:cente
 </section>
 
 <section class="sec" id="sec-help">
-<div class="card"><h2>❓ How to use — aaram se</h2>
+<div class="card"><h2>❓ How to use — aaram se</h2><p style="color:#0a7d42;font-weight:700">Pehle 7 din FREE demo hai. Demo ke baad aage ka version WhatsApp par milega, aapka data safe rahega.</p>
 <p><b>1.</b> Logo Studio me dukaan ka naam, mobile aur logo lagao.</p>
 <p><b>2.</b> Stock me apne product, cost aur sale rate daalo.</p>
 <p><b>3.</b> Bill banao — item add karo ya mic se bolkar. Paisa kam mila to baaki udhaar khate me apne aap.</p>
@@ -171,7 +171,7 @@ footer{color:var(--mut);font-size:13.5px;padding:24px 14px 40px;text-align:cente
 <details><summary><b>Staff chori kaise pakdegi?</b></summary><p>PIN lagao, aur bill delete ya bada discount audit record me dikhega — kisne kab kiya.</p></details>
 </section>
 </main>
-<footer>DukaanDesk by <b>AI 10X Business</b> · Founder Shahnavaz Ansari<br>Apni dukaan ke liye aisa hi custom tool chahiye?<br><a href="https://wa.me/919569048004?text=Hello%2C%20mujhe%20apni%20dukaan%20ke%20liye%20DukaanDesk%20jaisa%20custom%20tool%20chahiye.%20Details%20bataiye." target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;background:#25d366;color:#fff;padding:13px 22px;border-radius:13px;font-weight:700;text-decoration:none">💬 WhatsApp par baat karo</a></footer>
+<footer>DukaanDesk by <b>AI 10X Business</b> · Founder Shahnavaz Ansari<br>Apni dukaan ke liye aisa hi custom tool chahiye?<br><a href="https://wa.me/message/DDRJIXNJDKEWG1" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;background:#25d366;color:#fff;padding:13px 22px;border-radius:13px;font-weight:700;text-decoration:none">💬 WhatsApp par baat karo</a></footer>
 <div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -352,7 +352,7 @@ renderCart();renderAll();
   <div id="ddGateExpired" style="display:none;text-align:center">
    <p style="font-size:19px;font-weight:800;color:#0b2a52">Aapka 7 din ka FREE demo pura ho gaya</p>
    <p style="color:#444">Aapka data isi phone me surakshit hai. Aage use karne aur apni dukaan ke naam/logo wala version lene ke liye WhatsApp par baat karo.</p>
-   <a href="https://wa.me/919569048004?text=Hello%2C%20mera%20DukaanDesk%20demo%20pura%20ho%20gaya.%20Mujhe%20aage%20ka%20version%20chahiye." target="_blank" rel="noopener" style="display:block;margin-top:16px;background:#25d366;color:#fff;padding:15px;border-radius:13px;font-weight:800;text-decoration:none">💬 WhatsApp par baat karo</a>
+   <a href="https://wa.me/message/DDRJIXNJDKEWG1" target="_blank" rel="noopener" style="display:block;margin-top:16px;background:#25d366;color:#fff;padding:15px;border-radius:13px;font-weight:800;text-decoration:none">💬 WhatsApp par baat karo</a>
   </div>
   <p style="text-align:center;color:#999;font-size:12px;margin-top:16px">DukaanDesk by AI 10X Business · Founder Shahnavaz Ansari</p>
  </div>
